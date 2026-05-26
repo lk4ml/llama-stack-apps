@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rare Disease Discovery</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Rare Disease Discovery</h1>
+    <p class="tagline">Nearest-neighbor cousins by genetics, phenotype, pathway, taxonomy, and literature.</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div class="search-row">
+        <input id="search" type="text" placeholder="Type a disease — e.g. CIDP, Fabry, ALS" autocomplete="off" />
+        <button id="go" type="button">Find cousins</button>
+      </div>
+      <ul id="suggestions" class="suggestions hidden"></ul>
+
+      <details class="weights" open>
+        <summary>Dimension weights</summary>
+        <div class="weight-grid">
+          <label>Genetic <input type="range" data-dim="genetic" min="0" max="1" step="0.05" value="0.25" /><span data-out="genetic">0.25</span></label>
+          <label>Phenotype <input type="range" data-dim="phenotype" min="0" max="1" step="0.05" value="0.30" /><span data-out="phenotype">0.30</span></label>
+          <label>Pathway <input type="range" data-dim="pathway" min="0" max="1" step="0.05" value="0.20" /><span data-out="pathway">0.20</span></label>
+          <label>MeSH taxonomy <input type="range" data-dim="mesh" min="0" max="1" step="0.05" value="0.10" /><span data-out="mesh">0.10</span></label>
+          <label>Literature <input type="range" data-dim="literature" min="0" max="1" step="0.05" value="0.15" /><span data-out="literature">0.15</span></label>
+        </div>
+        <div class="options">
+          <label><input type="checkbox" id="use-literature" checked /> Query PubMed (slower, live)</label>
+          <label><input type="checkbox" id="explain" checked /> LLM explanations</label>
+        </div>
+      </details>
+    </section>
+
+    <section class="results">
+      <div id="graph" class="graph">
+        <svg></svg>
+        <div id="loading" class="loading hidden">Querying…</div>
+      </div>
+      <aside id="panel" class="panel">
+        <div class="panel-empty">Pick a disease to begin. Click a neighbor node to see its reasoning.</div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
